@@ -150,8 +150,12 @@ static const struct {
 	{ 0x8016, KEY_6 }, { 0x8017, KEY_7 }, { 0x8018, KEY_8 }, { 0x8019, KEY_9 },
 	{ LGMAGIC_CODE_WHEEL, KEY_ENTER },
 	{ LGMAGIC_CODE_WHEEL, BTN_LEFT },
-	{ 0x8000, KEY_CHANNELUP }, // POWER is IR-only and cannot be told apart over Bluetooth
-	{ 0x8001, KEY_CHANNELDOWN },
+	/* CH+/CH−: MR22 sends the same vendor codes as MR20, but the standard
+	 * KEY_CHANNELUP/DOWN (402/403) have no keysym in the Wayland keymap, so
+	 * Chromium never sees them. PAGEUP/PAGEDOWN reach browsers natively and
+	 * keep the “scroll the list” semantics for web UIs. */
+	{ 0x8000, KEY_PAGEUP }, // POWER is IR-only and cannot be told apart over Bluetooth
+	{ 0x8001, KEY_PAGEDOWN },
 	{ 0x8002, KEY_VOLUMEUP },
 	{ 0x8003, KEY_VOLUMEDOWN },
 	{ 0x8006, KEY_RIGHT },
